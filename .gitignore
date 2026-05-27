@@ -1,0 +1,8 @@
+target/
+bin/
+.settings/
+.classpath
+.project
+.vscode/
+*.class
+*.log

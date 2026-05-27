@@ -1,0 +1,6 @@
+
+╔════════════════════════════════════════════════════════════════╗
+║     LIBRARY MANAGEMENT SYSTEM - WEB APPLICATION               ║
+║     Entity Analytics Report - REST API                        ║
+║     Version 1.0                                                ║
+╚════════════════════════════════════════════════════════════════╝

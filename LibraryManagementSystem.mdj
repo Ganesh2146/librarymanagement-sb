@@ -1,0 +1,2252 @@
+{
+  "_type": "Project",
+  "_id": "AAAAAAFF+h6SjaM2Hec=",
+  "name": "LibraryManagementSystem",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "AAAAAAFF+qBWK6M3Z8Y=",
+      "name": "Library Management System",
+      "ownedElements": [
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "AAAAAAF1EntityModel001=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "Entity Model",
+          "ownedViews": [
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1Book00000001=",
+              "_parent": {
+                "$ref": "AAAAAAF1EntityModel001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 100,
+              "top": 100,
+              "width": 300,
+              "height": 250
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1Member00001=",
+              "_parent": {
+                "$ref": "AAAAAAF1EntityModel001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1MemberClass001="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 500,
+              "top": 100,
+              "width": 300,
+              "height": 250
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1Loan00001=",
+              "_parent": {
+                "$ref": "AAAAAAF1EntityModel001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1LoanClass001="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 300,
+              "top": 450,
+              "width": 300,
+              "height": 220
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "AAAAAAF1BookLoanView=",
+              "_parent": {
+                "$ref": "AAAAAAF1EntityModel001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1BookLoanAssoc="
+              },
+              "subViews": [],
+              "visible": true,
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "AAAAAAF1Loan00001="
+              },
+              "tail": {
+                "$ref": "AAAAAAF1Book00000001="
+              },
+              "lineStyle": 1,
+              "points": "250:350;450:450",
+              "nameLabel": {
+                "_type": "EdgeLabelView",
+                "visible": true,
+                "text": "has"
+              },
+              "tailEndLabel": {
+                "_type": "EdgeLabelView",
+                "visible": true,
+                "text": "1"
+              },
+              "headEndLabel": {
+                "_type": "EdgeLabelView",
+                "visible": true,
+                "text": "*"
+              }
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "AAAAAAF1MemberLoanView=",
+              "_parent": {
+                "$ref": "AAAAAAF1EntityModel001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1MemberLoanAssoc="
+              },
+              "subViews": [],
+              "visible": true,
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "AAAAAAF1Loan00001="
+              },
+              "tail": {
+                "$ref": "AAAAAAF1Member00001="
+              },
+              "lineStyle": 1,
+              "points": "650:350;450:450",
+              "nameLabel": {
+                "_type": "EdgeLabelView",
+                "visible": true,
+                "text": "borrows"
+              },
+              "tailEndLabel": {
+                "_type": "EdgeLabelView",
+                "visible": true,
+                "text": "1"
+              },
+              "headEndLabel": {
+                "_type": "EdgeLabelView",
+                "visible": true,
+                "text": "*"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1BookClass001=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "Book",
+          "stereotype": "entity",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BookAttr001=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "name": "id",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BookAttr002=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "name": "title",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BookAttr003=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "name": "author",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BookAttr004=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "name": "genre",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BookAttr005=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "name": "loans",
+              "visibility": "private",
+              "type": "List<Loan>"
+            }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1BookOp001=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "name": "getId",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1BookOpParam001=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1BookOp001="
+                  },
+                  "name": "return",
+                  "type": "Long",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1BookOp002=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "name": "setId",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1BookOpParam002=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1BookOp002="
+                  },
+                  "name": "id",
+                  "type": "Long"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1BookOp003=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "name": "getTitle",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1BookOpParam003=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1BookOp003="
+                  },
+                  "name": "return",
+                  "type": "String",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1BookOp004=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "name": "setTitle",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1BookOpParam004=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1BookOp004="
+                  },
+                  "name": "title",
+                  "type": "String"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1BookOp005=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "name": "getLoans",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1BookOpParam005=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1BookOp005="
+                  },
+                  "name": "return",
+                  "type": "List<Loan>",
+                  "direction": "return"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1MemberClass001=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "Member",
+          "stereotype": "entity",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MemberAttr001=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberClass001="
+              },
+              "name": "id",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MemberAttr002=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberClass001="
+              },
+              "name": "name",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MemberAttr003=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberClass001="
+              },
+              "name": "membershipType",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MemberAttr004=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberClass001="
+              },
+              "name": "contactNumber",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MemberAttr005=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberClass001="
+              },
+              "name": "loans",
+              "visibility": "private",
+              "type": "List<Loan>"
+            }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1MemberOp001=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberClass001="
+              },
+              "name": "getId",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1MemberOpParam001=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1MemberOp001="
+                  },
+                  "name": "return",
+                  "type": "Long",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1MemberOp002=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberClass001="
+              },
+              "name": "getName",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1MemberOpParam002=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1MemberOp002="
+                  },
+                  "name": "return",
+                  "type": "String",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1MemberOp003=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberClass001="
+              },
+              "name": "getLoans",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1MemberOpParam003=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1MemberOp003="
+                  },
+                  "name": "return",
+                  "type": "List<Loan>",
+                  "direction": "return"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1LoanClass001=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "Loan",
+          "stereotype": "entity",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1LoanAttr001=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanClass001="
+              },
+              "name": "id",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1LoanAttr002=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanClass001="
+              },
+              "name": "book",
+              "visibility": "private",
+              "type": "Book"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1LoanAttr003=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanClass001="
+              },
+              "name": "member",
+              "visibility": "private",
+              "type": "Member"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1LoanAttr004=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanClass001="
+              },
+              "name": "loanDate",
+              "visibility": "private",
+              "type": "LocalDate"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1LoanAttr005=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanClass001="
+              },
+              "name": "returnDate",
+              "visibility": "private",
+              "type": "LocalDate"
+            }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LoanOp001=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanClass001="
+              },
+              "name": "getId",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LoanOpParam001=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LoanOp001="
+                  },
+                  "name": "return",
+                  "type": "Long",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LoanOp002=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanClass001="
+              },
+              "name": "getBook",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LoanOpParam002=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LoanOp002="
+                  },
+                  "name": "return",
+                  "type": "Book",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LoanOp003=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanClass001="
+              },
+              "name": "getMember",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LoanOpParam003=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LoanOp003="
+                  },
+                  "name": "return",
+                  "type": "Member",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LoanOp004=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanClass001="
+              },
+              "name": "isOnLoan",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LoanOpParam004=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LoanOp004="
+                  },
+                  "name": "return",
+                  "type": "boolean",
+                  "direction": "return"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAAF1BookLoanAssoc=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "has",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AAAAAAF1BookLoanEnd1=",
+            "_parent": {
+              "$ref": "AAAAAAF1BookLoanAssoc="
+            },
+            "reference": {
+              "$ref": "AAAAAAF1BookClass001="
+            },
+            "multiplicity": "1",
+            "navigable": true
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AAAAAAF1BookLoanEnd2=",
+            "_parent": {
+              "$ref": "AAAAAAF1BookLoanAssoc="
+            },
+            "reference": {
+              "$ref": "AAAAAAF1LoanClass001="
+            },
+            "multiplicity": "*",
+            "navigable": true
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAAF1MemberLoanAssoc=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "borrows",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AAAAAAF1MemberLoanEnd1=",
+            "_parent": {
+              "$ref": "AAAAAAF1MemberLoanAssoc="
+            },
+            "reference": {
+              "$ref": "AAAAAAF1MemberClass001="
+            },
+            "multiplicity": "1",
+            "navigable": true
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AAAAAAF1MemberLoanEnd2=",
+            "_parent": {
+              "$ref": "AAAAAAF1MemberLoanAssoc="
+            },
+            "reference": {
+              "$ref": "AAAAAAF1LoanClass001="
+            },
+            "multiplicity": "*",
+            "navigable": true
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAAAF1LibSvcBookDAODep=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "uses",
+          "source": {
+            "$ref": "AAAAAAF1LibServiceClass="
+          },
+          "target": {
+            "$ref": "AAAAAAF1BookDAOClass="
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAAAF1LibSvcLoanDAODep=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "uses",
+          "source": {
+            "$ref": "AAAAAAF1LibServiceClass="
+          },
+          "target": {
+            "$ref": "AAAAAAF1LoanDAOClass="
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAAAF1LibSvcMemberDAODep=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "uses",
+          "source": {
+            "$ref": "AAAAAAF1LibServiceClass="
+          },
+          "target": {
+            "$ref": "AAAAAAF1MemberDAOClass="
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAAAF1AnalSvcAnalDAODep=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "uses",
+          "source": {
+            "$ref": "AAAAAAF1AnalServiceClass="
+          },
+          "target": {
+            "$ref": "AAAAAAF1AnalyticsDAOClass="
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAAAF1BookDAOBookDepModel=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "manages",
+          "source": {
+            "$ref": "AAAAAAF1BookDAOClass="
+          },
+          "target": {
+            "$ref": "AAAAAAF1BookClass001="
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAAAF1MemberDAOMemberDepModel=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "manages",
+          "source": {
+            "$ref": "AAAAAAF1MemberDAOClass="
+          },
+          "target": {
+            "$ref": "AAAAAAF1MemberClass001="
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAAAF1LoanDAOLoanDepModel=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "manages",
+          "source": {
+            "$ref": "AAAAAAF1LoanDAOClass="
+          },
+          "target": {
+            "$ref": "AAAAAAF1LoanClass001="
+          }
+        },
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "AAAAAAF1AnalyticsModel001=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "Analytics Model",
+          "ownedViews": [
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1BookAnalytics001=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalyticsModel001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1BookAnalyticsClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 50,
+              "top": 50,
+              "width": 280,
+              "height": 200
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1GenreAnalytics001=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalyticsModel001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1GenreAnalyticsClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 370,
+              "top": 50,
+              "width": 280,
+              "height": 180
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1LoanStats001=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalyticsModel001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1LoanStatsClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 50,
+              "top": 300,
+              "width": 280,
+              "height": 220
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1MemberAnalytics001=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalyticsModel001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1MemberAnalyticsClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 370,
+              "top": 300,
+              "width": 280,
+              "height": 200
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1BookAnalyticsClass=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "BookAnalytics",
+          "stereotype": "dto",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BAAttr001=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookAnalyticsClass="
+              },
+              "name": "bookId",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BAAttr002=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookAnalyticsClass="
+              },
+              "name": "title",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BAAttr003=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookAnalyticsClass="
+              },
+              "name": "author",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BAAttr004=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookAnalyticsClass="
+              },
+              "name": "genre",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BAAttr005=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookAnalyticsClass="
+              },
+              "name": "totalLoans",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BAAttr006=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookAnalyticsClass="
+              },
+              "name": "activeLoans",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1BAAttr007=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookAnalyticsClass="
+              },
+              "name": "popularityScore",
+              "visibility": "private",
+              "type": "Double"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1GenreAnalyticsClass=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "GenreAnalytics",
+          "stereotype": "dto",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1GAAttr001=",
+              "_parent": {
+                "$ref": "AAAAAAF1GenreAnalyticsClass="
+              },
+              "name": "genre",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1GAAttr002=",
+              "_parent": {
+                "$ref": "AAAAAAF1GenreAnalyticsClass="
+              },
+              "name": "totalBooks",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1GAAttr003=",
+              "_parent": {
+                "$ref": "AAAAAAF1GenreAnalyticsClass="
+              },
+              "name": "totalLoans",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1GAAttr004=",
+              "_parent": {
+                "$ref": "AAAAAAF1GenreAnalyticsClass="
+              },
+              "name": "averageLoansPerBook",
+              "visibility": "private",
+              "type": "Double"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1LoanStatsClass=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "LoanStatistics",
+          "stereotype": "dto",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1LSAttr001=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanStatsClass="
+              },
+              "name": "totalLoans",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1LSAttr002=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanStatsClass="
+              },
+              "name": "activeLoans",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1LSAttr003=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanStatsClass="
+              },
+              "name": "returnedLoans",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1LSAttr004=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanStatsClass="
+              },
+              "name": "returnRate",
+              "visibility": "private",
+              "type": "Double"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1LSAttr005=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanStatsClass="
+              },
+              "name": "averageLoanDuration",
+              "visibility": "private",
+              "type": "Double"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1LSAttr006=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanStatsClass="
+              },
+              "name": "overdueLoans",
+              "visibility": "private",
+              "type": "Long"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1MemberAnalyticsClass=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "MemberAnalytics",
+          "stereotype": "dto",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MAAttr001=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberAnalyticsClass="
+              },
+              "name": "memberId",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MAAttr002=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberAnalyticsClass="
+              },
+              "name": "name",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MAAttr003=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberAnalyticsClass="
+              },
+              "name": "membershipType",
+              "visibility": "private",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MAAttr004=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberAnalyticsClass="
+              },
+              "name": "totalLoans",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MAAttr005=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberAnalyticsClass="
+              },
+              "name": "activeLoans",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MAAttr006=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberAnalyticsClass="
+              },
+              "name": "returnedLoans",
+              "visibility": "private",
+              "type": "Long"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAF1MAAttr007=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberAnalyticsClass="
+              },
+              "name": "activityScore",
+              "visibility": "private",
+              "type": "Double"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "AAAAAAF1ServiceLayer001=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "Service Layer",
+          "ownedViews": [
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1LibService001=",
+              "_parent": {
+                "$ref": "AAAAAAF1ServiceLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1LibServiceClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 100,
+              "top": 100,
+              "width": 350,
+              "height": 250
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1AnalService001=",
+              "_parent": {
+                "$ref": "AAAAAAF1ServiceLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1AnalServiceClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 500,
+              "top": 100,
+              "width": 400,
+              "height": 230
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1BookDAOView2=",
+              "_parent": {
+                "$ref": "AAAAAAF1ServiceLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1BookDAOClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 100,
+              "top": 400,
+              "width": 150,
+              "height": 80
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1LoanDAOView2=",
+              "_parent": {
+                "$ref": "AAAAAAF1ServiceLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1LoanDAOClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 280,
+              "top": 400,
+              "width": 150,
+              "height": 80
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1MemberDAOView2=",
+              "_parent": {
+                "$ref": "AAAAAAF1ServiceLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1MemberDAOClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 460,
+              "top": 400,
+              "width": 170,
+              "height": 80
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1AnalyticsDAOView2=",
+              "_parent": {
+                "$ref": "AAAAAAF1ServiceLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1AnalyticsDAOClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 660,
+              "top": 400,
+              "width": 180,
+              "height": 80
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "AAAAAAF1LibSvcBookDAO=",
+              "_parent": {
+                "$ref": "AAAAAAF1ServiceLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1LibSvcBookDAODep="
+              },
+              "subViews": [],
+              "visible": true,
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "AAAAAAF1BookDAOView2="
+              },
+              "tail": {
+                "$ref": "AAAAAAF1LibService001="
+              },
+              "lineStyle": 1,
+              "points": "200:350;175:400"
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "AAAAAAF1LibSvcLoanDAO=",
+              "_parent": {
+                "$ref": "AAAAAAF1ServiceLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1LibSvcLoanDAODep="
+              },
+              "subViews": [],
+              "visible": true,
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "AAAAAAF1LoanDAOView2="
+              },
+              "tail": {
+                "$ref": "AAAAAAF1LibService001="
+              },
+              "lineStyle": 1,
+              "points": "275:350;355:400"
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "AAAAAAF1LibSvcMemberDAO=",
+              "_parent": {
+                "$ref": "AAAAAAF1ServiceLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1LibSvcMemberDAODep="
+              },
+              "subViews": [],
+              "visible": true,
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "AAAAAAF1MemberDAOView2="
+              },
+              "tail": {
+                "$ref": "AAAAAAF1LibService001="
+              },
+              "lineStyle": 1,
+              "points": "350:350;545:400"
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "AAAAAAF1AnalSvcAnalDAO=",
+              "_parent": {
+                "$ref": "AAAAAAF1ServiceLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1AnalSvcAnalDAODep="
+              },
+              "subViews": [],
+              "visible": true,
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "AAAAAAF1AnalyticsDAOView2="
+              },
+              "tail": {
+                "$ref": "AAAAAAF1AnalService001="
+              },
+              "lineStyle": 1,
+              "points": "700:330;750:400"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1LibServiceClass=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "LibraryService",
+          "stereotype": "service",
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LSvcOp001=",
+              "_parent": {
+                "$ref": "AAAAAAF1LibServiceClass="
+              },
+              "name": "addBook",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LSvcParam001=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LSvcOp001="
+                  },
+                  "name": "title",
+                  "type": "String"
+                },
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LSvcParam002=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LSvcOp001="
+                  },
+                  "name": "author",
+                  "type": "String"
+                },
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LSvcParam003=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LSvcOp001="
+                  },
+                  "name": "genre",
+                  "type": "String"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LSvcOp002=",
+              "_parent": {
+                "$ref": "AAAAAAF1LibServiceClass="
+              },
+              "name": "addMember",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LSvcParam004=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LSvcOp002="
+                  },
+                  "name": "name",
+                  "type": "String"
+                },
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LSvcParam005=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LSvcOp002="
+                  },
+                  "name": "membershipType",
+                  "type": "String"
+                },
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LSvcParam006=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LSvcOp002="
+                  },
+                  "name": "contactNumber",
+                  "type": "String"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LSvcOp003=",
+              "_parent": {
+                "$ref": "AAAAAAF1LibServiceClass="
+              },
+              "name": "loanBook",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LSvcParam007=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LSvcOp003="
+                  },
+                  "name": "bookId",
+                  "type": "Long"
+                },
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LSvcParam008=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LSvcOp003="
+                  },
+                  "name": "memberId",
+                  "type": "Long"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LSvcOp004=",
+              "_parent": {
+                "$ref": "AAAAAAF1LibServiceClass="
+              },
+              "name": "returnBook",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LSvcParam009=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LSvcOp004="
+                  },
+                  "name": "loanId",
+                  "type": "Long"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LSvcOp005=",
+              "_parent": {
+                "$ref": "AAAAAAF1LibServiceClass="
+              },
+              "name": "getAllBooks",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LSvcParam010=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LSvcOp005="
+                  },
+                  "name": "return",
+                  "type": "List<Book>",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LSvcOp006=",
+              "_parent": {
+                "$ref": "AAAAAAF1LibServiceClass="
+              },
+              "name": "getActiveLoans",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LSvcParam011=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LSvcOp006="
+                  },
+                  "name": "return",
+                  "type": "List<Loan>",
+                  "direction": "return"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1AnalServiceClass=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "AnalyticsService",
+          "stereotype": "service",
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1ASvcOp001=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalServiceClass="
+              },
+              "name": "getBookAnalytics",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ASvcParam001=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ASvcOp001="
+                  },
+                  "name": "return",
+                  "type": "List<BookAnalytics>",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1ASvcOp002=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalServiceClass="
+              },
+              "name": "getGenreAnalytics",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ASvcParam002=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ASvcOp002="
+                  },
+                  "name": "return",
+                  "type": "List<GenreAnalytics>",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1ASvcOp003=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalServiceClass="
+              },
+              "name": "getLoanStatistics",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ASvcParam003=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ASvcOp003="
+                  },
+                  "name": "return",
+                  "type": "LoanStatistics",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1ASvcOp004=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalServiceClass="
+              },
+              "name": "getMemberAnalytics",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ASvcParam004=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ASvcOp004="
+                  },
+                  "name": "return",
+                  "type": "List<MemberAnalytics>",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1ASvcOp005=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalServiceClass="
+              },
+              "name": "getMostPopularBooks",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ASvcParam005=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ASvcOp005="
+                  },
+                  "name": "limit",
+                  "type": "int"
+                },
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ASvcParam006=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ASvcOp005="
+                  },
+                  "name": "return",
+                  "type": "List<BookAnalytics>",
+                  "direction": "return"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "AAAAAAF1DAOLayer001=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "DAO Layer",
+          "ownedViews": [
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1BookDAO001=",
+              "_parent": {
+                "$ref": "AAAAAAF1DAOLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1BookDAOClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 50,
+              "top": 50,
+              "width": 280,
+              "height": 200
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1MemberDAO001=",
+              "_parent": {
+                "$ref": "AAAAAAF1DAOLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1MemberDAOClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 370,
+              "top": 50,
+              "width": 280,
+              "height": 200
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1LoanDAO001=",
+              "_parent": {
+                "$ref": "AAAAAAF1DAOLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1LoanDAOClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 50,
+              "top": 300,
+              "width": 280,
+              "height": 200
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1AnalyticsDAO001=",
+              "_parent": {
+                "$ref": "AAAAAAF1DAOLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1AnalyticsDAOClass="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 370,
+              "top": 300,
+              "width": 320,
+              "height": 220
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1BookView2=",
+              "_parent": {
+                "$ref": "AAAAAAF1DAOLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1BookClass001="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 50,
+              "top": 560,
+              "width": 120,
+              "height": 60
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1MemberView2=",
+              "_parent": {
+                "$ref": "AAAAAAF1DAOLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1MemberClass001="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 250,
+              "top": 560,
+              "width": 120,
+              "height": 60
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAF1LoanView2=",
+              "_parent": {
+                "$ref": "AAAAAAF1DAOLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1LoanClass001="
+              },
+              "subViews": [],
+              "visible": true,
+              "left": 450,
+              "top": 560,
+              "width": 120,
+              "height": 60
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "AAAAAAF1BookDAOBookDep=",
+              "_parent": {
+                "$ref": "AAAAAAF1DAOLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1BookDAOBookDepModel="
+              },
+              "subViews": [],
+              "visible": true,
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "AAAAAAF1BookView2="
+              },
+              "tail": {
+                "$ref": "AAAAAAF1BookDAO001="
+              },
+              "lineStyle": 1,
+              "points": "150:250;110:560"
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "AAAAAAF1MemberDAOMemberDep=",
+              "_parent": {
+                "$ref": "AAAAAAF1DAOLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1MemberDAOMemberDepModel="
+              },
+              "subViews": [],
+              "visible": true,
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "AAAAAAF1MemberView2="
+              },
+              "tail": {
+                "$ref": "AAAAAAF1MemberDAO001="
+              },
+              "lineStyle": 1,
+              "points": "450:250;310:560"
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "AAAAAAF1LoanDAOLoanDep=",
+              "_parent": {
+                "$ref": "AAAAAAF1DAOLayer001="
+              },
+              "model": {
+                "$ref": "AAAAAAF1LoanDAOLoanDepModel="
+              },
+              "subViews": [],
+              "visible": true,
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "AAAAAAF1LoanView2="
+              },
+              "tail": {
+                "$ref": "AAAAAAF1LoanDAO001="
+              },
+              "lineStyle": 1,
+              "points": "250:500;510:560"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1BookDAOClass=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "BookDAO",
+          "stereotype": "dao",
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1BDAOOp001=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookDAOClass="
+              },
+              "name": "save",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1BDAOParam001=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1BDAOOp001="
+                  },
+                  "name": "book",
+                  "type": "Book"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1BDAOOp002=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookDAOClass="
+              },
+              "name": "findById",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1BDAOParam002=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1BDAOOp002="
+                  },
+                  "name": "id",
+                  "type": "Long"
+                },
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1BDAOParam003=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1BDAOOp002="
+                  },
+                  "name": "return",
+                  "type": "Book",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1BDAOOp003=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookDAOClass="
+              },
+              "name": "findAll",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1BDAOParam004=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1BDAOOp003="
+                  },
+                  "name": "return",
+                  "type": "List<Book>",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1BDAOOp004=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookDAOClass="
+              },
+              "name": "update",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1BDAOParam005=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1BDAOOp004="
+                  },
+                  "name": "book",
+                  "type": "Book"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1BDAOOp005=",
+              "_parent": {
+                "$ref": "AAAAAAF1BookDAOClass="
+              },
+              "name": "delete",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1BDAOParam006=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1BDAOOp005="
+                  },
+                  "name": "id",
+                  "type": "Long"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1MemberDAOClass=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "MemberDAO",
+          "stereotype": "dao",
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1MDAOOp001=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberDAOClass="
+              },
+              "name": "save",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1MDAOParam001=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1MDAOOp001="
+                  },
+                  "name": "member",
+                  "type": "Member"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1MDAOOp002=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberDAOClass="
+              },
+              "name": "findById",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1MDAOParam002=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1MDAOOp002="
+                  },
+                  "name": "id",
+                  "type": "Long"
+                },
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1MDAOParam003=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1MDAOOp002="
+                  },
+                  "name": "return",
+                  "type": "Member",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1MDAOOp003=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberDAOClass="
+              },
+              "name": "findAll",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1MDAOParam004=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1MDAOOp003="
+                  },
+                  "name": "return",
+                  "type": "List<Member>",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1MDAOOp004=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberDAOClass="
+              },
+              "name": "update",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1MDAOParam005=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1MDAOOp004="
+                  },
+                  "name": "member",
+                  "type": "Member"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1MDAOOp005=",
+              "_parent": {
+                "$ref": "AAAAAAF1MemberDAOClass="
+              },
+              "name": "delete",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1MDAOParam006=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1MDAOOp005="
+                  },
+                  "name": "id",
+                  "type": "Long"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1LoanDAOClass=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "LoanDAO",
+          "stereotype": "dao",
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LDAOOp001=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanDAOClass="
+              },
+              "name": "save",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LDAOParam001=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LDAOOp001="
+                  },
+                  "name": "loan",
+                  "type": "Loan"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LDAOOp002=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanDAOClass="
+              },
+              "name": "findById",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LDAOParam002=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LDAOOp002="
+                  },
+                  "name": "id",
+                  "type": "Long"
+                },
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LDAOParam003=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LDAOOp002="
+                  },
+                  "name": "return",
+                  "type": "Loan",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LDAOOp003=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanDAOClass="
+              },
+              "name": "findActiveLoans",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LDAOParam004=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LDAOOp003="
+                  },
+                  "name": "return",
+                  "type": "List<Loan>",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1LDAOOp004=",
+              "_parent": {
+                "$ref": "AAAAAAF1LoanDAOClass="
+              },
+              "name": "update",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1LDAOParam005=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1LDAOOp004="
+                  },
+                  "name": "loan",
+                  "type": "Loan"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAF1AnalyticsDAOClass=",
+          "_parent": {
+            "$ref": "AAAAAAFF+qBWK6M3Z8Y="
+          },
+          "name": "AnalyticsDAO",
+          "stereotype": "dao",
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1ADAOOp001=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalyticsDAOClass="
+              },
+              "name": "getBookAnalytics",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ADAOParam001=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ADAOOp001="
+                  },
+                  "name": "return",
+                  "type": "List<BookAnalytics>",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1ADAOOp002=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalyticsDAOClass="
+              },
+              "name": "getGenreAnalytics",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ADAOParam002=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ADAOOp002="
+                  },
+                  "name": "return",
+                  "type": "List<GenreAnalytics>",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1ADAOOp003=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalyticsDAOClass="
+              },
+              "name": "getLoanStatistics",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ADAOParam003=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ADAOOp003="
+                  },
+                  "name": "return",
+                  "type": "LoanStatistics",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1ADAOOp004=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalyticsDAOClass="
+              },
+              "name": "getMemberAnalytics",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ADAOParam004=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ADAOOp004="
+                  },
+                  "name": "return",
+                  "type": "List<MemberAnalytics>",
+                  "direction": "return"
+                }
+              ]
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAF1ADAOOp005=",
+              "_parent": {
+                "$ref": "AAAAAAF1AnalyticsDAOClass="
+              },
+              "name": "getMostPopularBooks",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ADAOParam005=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ADAOOp005="
+                  },
+                  "name": "limit",
+                  "type": "int"
+                },
+                {
+                  "_type": "UMLParameter",
+                  "_id": "AAAAAAF1ADAOParam006=",
+                  "_parent": {
+                    "$ref": "AAAAAAF1ADAOOp005="
+                  },
+                  "name": "return",
+                  "type": "List<BookAnalytics>",
+                  "direction": "return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
